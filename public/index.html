@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StitchDesk — AI Receptionist for Upholstery Businesses</title>
+<link href="./StitchDesk — AI Receptionist for Upholstery Businesses_files/css2" rel="stylesheet">
+<script src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/saved_resource"></script>
+<style>
+:root {
+  --bg: #0E0B07;
+  --surface: #161209;
+  --card: #1E1710;
+  --gold: #C9920A;
+  --gold-light: #F0B429;
+  --cream: #F2E8D5;
+  --tan: #A07840;
+  --muted: #6B5A3E;
+  --border: #2A2015;
+  --green: #2D7A4F;
+  --red: #B03020;
+  --white: #FAF6EE;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(14,11,7,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 3px;
+  color: var(--gold-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-icon { font-size: 22px; }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cream); }
+
+.nav-cta {
+  background: var(--gold); color: var(--bg);
+  border: none; padding: 10px 22px;
+  border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute; top: 20%; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(201,146,10,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,146,10,0.12); border: 1px solid rgba(201,146,10,0.3);
+  color: var(--gold-light); font-size: 12px; font-weight: 600;
+  padding: 6px 16px; border-radius: 20px; margin-bottom: 32px;
+  letter-spacing: 1px; text-transform: uppercase;
+  animation: fadeIn 0.6s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 10vw, 96px);
+  line-height: 0.95;
+  letter-spacing: 4px;
+  color: var(--white);
+  margin-bottom: 8px;
+  animation: fadeIn 0.6s 0.1s ease both;
+}
+.hero h1 em {
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+  color: var(--gold-light);
+  letter-spacing: 0;
+}
+
+.hero-sub {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 48px;
+  max-width: 560px;
+  line-height: 1.5;
+  animation: fadeIn 0.6s 0.2s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeIn 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--gold); color: var(--bg);
+  border: none; padding: 16px 36px;
+  border-radius: 10px; font-size: 16px; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; letter-spacing: 0.3px;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,146,10,0.3); }
+
+.btn-ghost {
+  background: transparent; color: var(--cream);
+  border: 1px solid var(--border); padding: 16px 36px;
+  border-radius: 10px; font-size: 16px; font-weight: 500;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--muted); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 40px;
+  font-size: 12px; color: var(--muted); letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite, fadeIn 1s 1s ease both;
+  opacity: 0;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ── SOCIAL PROOF STRIP ── */
+.proof-strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 40px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 48px; flex-wrap: wrap;
+  background: var(--surface);
+}
+.proof-item { display: flex; align-items: center; gap: 10px; }
+.proof-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; color: var(--gold-light); letter-spacing: 2px;
+}
+.proof-label { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.proof-divider { width: 1px; height: 40px; background: var(--border); }
+
+/* ── FEATURES ── */
+.section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 3px;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700; color: var(--white);
+  line-height: 1.1; margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+.section-body {
+  font-size: 17px; color: var(--muted);
+  max-width: 540px; line-height: 1.7;
+  margin-bottom: 60px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.feature-card:hover { border-color: var(--tan); transform: translateY(-4px); }
+.feature-card:hover::before { opacity: 1; }
+
+.feat-icon {
+  width: 52px; height: 52px;
+  background: rgba(201,146,10,0.1); border: 1px solid rgba(201,146,10,0.2);
+  border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; font-size: 24px; margin-bottom: 18px;
+}
+.feat-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 700; color: var(--white);
+  margin-bottom: 10px;
+}
+.feat-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* ── HOW IT WORKS ── */
+.how-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 24px;
+}
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px; margin-top: 60px; position: relative;
+}
+.step {
+  text-align: center;
+}
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 60px; color: rgba(201,146,10,0.2);
+  line-height: 1; margin-bottom: 12px;
+}
+.step-icon { font-size: 32px; margin-bottom: 14px; }
+.step-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 700; color: var(--white);
+  margin-bottom: 10px;
+}
+.step-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* ── PRICING ── */
+.pricing-section { padding: 100px 24px; }
+.pricing-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-top: 48px;
+}
+
+@media (max-width: 640px) {
+  .plans-grid { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+}
+
+.plan {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 36px 32px;
+  text-align: left; position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.plan:hover { transform: translateY(-4px); }
+.plan.featured {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, #201A0E, var(--card));
+}
+.plan.featured::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(201,146,10,0.2), transparent 70%);
+}
+
+.plan-badge {
+  display: inline-block;
+  background: var(--gold); color: var(--bg);
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+  padding: 4px 12px; border-radius: 20px;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.plan-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; letter-spacing: 3px; color: var(--white);
+  margin-bottom: 4px;
+}
+.plan-price-row {
+  display: flex; align-items: baseline; gap: 4px;
+  margin-bottom: 6px;
+}
+.plan-price {
+  font-family: 'Fraunces', serif;
+  font-size: 52px; font-weight: 900; color: var(--white);
+}
+.plan-per { font-size: 16px; color: var(--muted); }
+.plan-desc { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+.plan-features { list-style: none; margin-bottom: 32px; }
+.plan-features li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--cream);
+  margin-bottom: 12px; line-height: 1.4;
+}
+.plan-features li .chk { color: var(--gold); flex-shrink: 0; font-size: 16px; }
+.plan-features li .x { color: var(--muted); flex-shrink: 0; }
+
+.plan-btn {
+  width: 100%; padding: 15px;
+  border-radius: 12px; font-size: 15px; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; border: none; letter-spacing: 0.3px;
+}
+.plan-btn.primary { background: var(--gold); color: var(--bg); }
+.plan-btn.primary:hover { background: var(--gold-light); }
+.plan-btn.outline {
+  background: transparent; color: var(--cream);
+  border: 1px solid var(--border);
+}
+.plan-btn.outline:hover { border-color: var(--muted); }
+
+/* ── SIGNUP MODAL ── */
+.modal-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  z-index: 200; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-bg.show { display: flex; }
+
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 28px; width: 100%; max-width: 480px;
+  padding: 36px; position: relative;
+  animation: modalIn 0.3s ease;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal::-webkit-scrollbar { display: none; }
+@keyframes modalIn {
+  from { transform: scale(0.95) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 34px; height: 34px; background: var(--surface);
+  border-radius: 50%; border: 1px solid var(--border);
+  color: var(--muted); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.modal-step { display: none; }
+.modal-step.active { display: block; }
+
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 26px; font-weight: 700; color: var(--white);
+  margin-bottom: 6px;
+}
+.modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--muted); letter-spacing: 0.5px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.form-input {
+  width: 100%; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 13px 16px; color: var(--white);
+  font-size: 15px; font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s; outline: none;
+}
+.form-input:focus { border-color: var(--gold); }
+.form-input::placeholder { color: var(--muted); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.selected-plan-pill {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(201,146,10,0.1); border: 1px solid rgba(201,146,10,0.3);
+  border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;
+}
+.pill-plan { font-size: 14px; font-weight: 600; color: var(--gold-light); }
+.pill-price { font-size: 16px; font-weight: 800; color: var(--white); }
+
+/* Stripe card element */
+#card-element {
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+#card-element.focused { border-color: var(--gold); }
+#card-errors {
+  color: #FF6B6B; font-size: 13px; min-height: 20px;
+  margin-bottom: 16px;
+}
+
+.trial-note {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(45,122,79,0.1); border: 1px solid rgba(45,122,79,0.25);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 20px;
+  font-size: 13px; color: #5AB584;
+}
+
+.submit-btn {
+  width: 100%; background: var(--gold); color: var(--bg);
+  border: none; border-radius: 12px; padding: 17px;
+  font-size: 16px; font-weight: 800; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s; letter-spacing: 0.3px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.submit-btn:hover:not(:disabled) { background: var(--gold-light); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.stripe-badge {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 14px; font-size: 12px; color: var(--muted);
+}
+
+/* Progress dots */
+.progress-dots {
+  display: flex; gap: 8px; justify-content: center; margin-bottom: 28px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border); transition: background 0.3s;
+}
+.dot.active { background: var(--gold); }
+
+/* Success screen */
+.success-screen {
+  text-align: center; padding: 20px 0;
+}
+.success-icon {
+  font-size: 64px; margin-bottom: 20px;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.success-title {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 700; color: var(--white);
+  margin-bottom: 12px;
+}
+.success-body { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+.success-details {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; margin-bottom: 24px; text-align: left;
+}
+.success-row {
+  display: flex; justify-content: space-between;
+  font-size: 14px; padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.success-row:last-child { border-bottom: none; }
+.success-row .label { color: var(--muted); }
+.success-row .val { color: var(--cream); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 40px 30px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 3px; color: var(--gold);
+}
+.footer-links {
+  display: flex; gap: 24px;
+}
+.footer-links a {
+  font-size: 13px; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--cream); }
+.footer-copy { font-size: 12px; color: var(--muted); width: 100%; }
+
+</style>
+</head>
+<body style="">
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="logo-icon">🪡</span> STITCHDESK</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it Works</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <button class="nav-cta" onclick="openModal(&#39;pro&#39;)">Start Free Trial</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">🪡 Built for upholstery shops</div>
+  <h1>NEVER MISS<br>A <em>CUSTOMER</em><br>AGAIN</h1>
+  <p class="hero-sub">Your AI receptionist answers every call, books every job — even when you're elbow-deep in fabric.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="openModal(&#39;pro&#39;)">Start Free — 7 Days</button>
+    <button class="btn-ghost" onclick="document.getElementById(&#39;features&#39;).scrollIntoView()">See How It Works ↓</button>
+  </div>
+  <div class="scroll-hint">↓ scroll</div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-item">
+    <div class="proof-num">24/7</div>
+    <div class="proof-label">Always<br>answering</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">
+    <div class="proof-num">2 MIN</div>
+    <div class="proof-label">Setup<br>time</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">
+    <div class="proof-num">$0</div>
+    <div class="proof-label">Cost for<br>7 days</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">
+    <div class="proof-num">∞</div>
+    <div class="proof-label">Calls<br>handled</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section">
+    <div class="section-tag">What it does</div>
+    <h2 class="section-title">Everything a receptionist<br>does — <em>automatically</em></h2>
+    <p class="section-body">StitchDesk was built specifically for upholstery shops. It knows the lingo, captures the right details, and gets jobs booked without you lifting a finger.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">📞</div>
+        <div class="feat-title">Answers Every Call</div>
+        <div class="feat-desc">Never send a customer to voicemail again. Your AI receptionist picks up instantly, 24 hours a day, 7 days a week.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📅</div>
+        <div class="feat-title">Books Appointments</div>
+        <div class="feat-desc">Schedules consultations, pickups and deliveries directly to your calendar. No back-and-forth texting needed.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🧵</div>
+        <div class="feat-title">Qualifies Jobs</div>
+        <div class="feat-desc">Asks the right questions — furniture type, fabric preferences, timeline — so you show up prepared, every time.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">💬</div>
+        <div class="feat-title">Sends Call Summaries</div>
+        <div class="feat-desc">After every call, get a clean text recap of what was discussed and what was booked. Nothing falls through the cracks.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🛡️</div>
+        <div class="feat-title">Blocks Spam &amp; Robocalls</div>
+        <div class="feat-desc">Automatically filters out solicitors and spam, so the only calls that reach you are real customers with real jobs.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Business Dashboard</div>
+        <div class="feat-desc">Track every call, job, and booking from a clean mobile dashboard. Know exactly how your business is performing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-section">
+  <div class="how-inner">
+    <div class="section-tag">Simple setup</div>
+    <h2 class="section-title">Live in <em>2 minutes</em></h2>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Enter Your Details</div>
+        <div class="step-desc">Business name, phone number, and the services you offer. Takes about 60 seconds.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">🧠</div>
+        <div class="step-title">AI Learns Your Business</div>
+        <div class="step-desc">StitchDesk customizes your receptionist's script to match your services and pricing style.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <div class="step-title">Go Live Instantly</div>
+        <div class="step-desc">Forward your business line or use a dedicated number. Your AI answers the next call automatically.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-icon">💰</div>
+        <div class="step-title">Collect More Jobs</div>
+        <div class="step-desc">Wake up to booked appointments. Never miss a quote request because you were in the workshop.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="pricing-inner">
+    <div class="section-tag">Simple pricing</div>
+    <h2 class="section-title">Less than one<br><em>missed job</em> per month</h2>
+    <p style="font-size:15px; color:var(--muted); margin-bottom:0">Start free. No credit card needed for trial. Cancel anytime.</p>
+
+    <div class="plans-grid">
+      <!-- FREE -->
+      <div class="plan">
+        <div class="plan-name">FREE</div>
+        <div class="plan-price-row">
+          <div class="plan-price">$0</div>
+          <div class="plan-per">/ forever</div>
+        </div>
+        <div class="plan-desc">Perfect for getting started and testing things out</div>
+        <ul class="plan-features">
+          <li><span class="chk">✓</span> Up to 20 calls/month</li>
+          <li><span class="chk">✓</span> Call summaries via text</li>
+          <li><span class="chk">✓</span> Spam blocking</li>
+          <li><span class="x">✗</span> <span style="color:var(--muted)">Calendar booking</span></li>
+          <li><span class="x">✗</span> <span style="color:var(--muted)">Unlimited calls</span></li>
+          <li><span class="x">✗</span> <span style="color:var(--muted)">Job qualification flow</span></li>
+        </ul>
+        <button class="plan-btn outline" onclick="openModal(&#39;free&#39;)">Get Started Free</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan featured">
+        <div class="plan-badge">⭐ Most Popular</div>
+        <div class="plan-name">PRO</div>
+        <div class="plan-price-row">
+          <div class="plan-price">$29</div>
+          <div class="plan-per">/ month</div>
+        </div>
+        <div class="plan-desc">7-day free trial · Cancel anytime · Less than $1/day</div>
+        <ul class="plan-features">
+          <li><span class="chk">✓</span> Unlimited calls handled</li>
+          <li><span class="chk">✓</span> Auto-book to your calendar</li>
+          <li><span class="chk">✓</span> Job qualification script</li>
+          <li><span class="chk">✓</span> Call summaries via text</li>
+          <li><span class="chk">✓</span> Spam &amp; robocall blocking</li>
+          <li><span class="chk">✓</span> Business dashboard</li>
+        </ul>
+        <button class="plan-btn primary" onclick="openModal(&#39;pro&#39;)">Start Free Trial →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🪡 STITCHDESK</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Support</a>
+  </div>
+  <div class="footer-copy">© 2025 StitchDesk. AI receptionist built for upholstery professionals.</div>
+</footer>
+
+
+<!-- ══════════ SIGNUP MODAL ══════════ -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- Step 1: Business Info -->
+    <div class="modal-step active" id="step1">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="modal-title">Let's set up your receptionist</div>
+      <div class="modal-sub">Tell us about your upholstery business</div>
+
+      <div class="form-group">
+        <label class="form-label">Business Name</label>
+        <input class="form-input" id="biz-name" placeholder="e.g. Mike&#39;s Upholstery Co." type="text">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" id="owner-name" placeholder="First name" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" id="phone" placeholder="(647) 000-0000" type="tel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="email" placeholder="you@business.com" type="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">City / Region</label>
+        <input class="form-input" id="city" placeholder="e.g. Toronto, York Region..." type="text">
+      </div>
+      <button class="submit-btn" onclick="goStep2()">Continue →</button>
+    </div>
+
+    <!-- Step 2: Services -->
+    <div class="modal-step" id="step2">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+      </div>
+      <div class="modal-title">What do you specialize in?</div>
+      <div class="modal-sub">Your AI receptionist will mention these when speaking with customers</div>
+
+      <div id="services-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+        <div class="service-chip" onclick="toggleChip(this)" data-val="Furniture reupholstery">🛋️ Furniture</div>
+        <div class="service-chip" onclick="toggleChip(this)" data-val="Automotive upholstery">🚗 Auto</div>
+        <div class="service-chip" onclick="toggleChip(this)" data-val="Marine upholstery">⛵ Marine</div>
+        <div class="service-chip" onclick="toggleChip(this)" data-val="Custom cushions">🪑 Cushions</div>
+        <div class="service-chip" onclick="toggleChip(this)" data-val="Headboards &amp; beds">🛏️ Headboards</div>
+        <div class="service-chip" onclick="toggleChip(this)" data-val="Commercial seating">🏢 Commercial</div>
+      </div>
+
+      <style>
+        .service-chip {
+          background: var(--surface); border: 1px solid var(--border);
+          border-radius: 10px; padding: 12px 14px; cursor: pointer;
+          font-size: 14px; color: var(--muted); text-align: center;
+          transition: all 0.2s;
+        }
+        .service-chip.selected {
+          border-color: var(--gold); color: var(--gold-light);
+          background: rgba(201,146,10,0.1);
+        }
+      </style>
+
+      <div class="form-group" style="margin-top:4px">
+        <label class="form-label">Anything else you offer?</label>
+        <input class="form-input" id="other-service" placeholder="e.g. leather restoration..." type="text">
+      </div>
+
+      <button class="submit-btn" onclick="goStep3()">Continue →</button>
+      <button onclick="goStep1()" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;width:100%;margin-top:12px;font-family:&#39;DM Sans&#39;,sans-serif">← Back</button>
+    </div>
+
+    <!-- Step 3: Payment -->
+    <div class="modal-step" id="step3">
+      <div class="progress-dots">
+        <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+      </div>
+      <div class="modal-title" id="payment-title">Activate Free Plan</div>
+      <div class="modal-sub" id="payment-sub">No credit card needed</div>
+
+      <div class="selected-plan-pill" id="plan-pill" style="background: rgba(45, 122, 79, 0.1); border-color: rgba(45, 122, 79, 0.3);">
+        <span class="pill-plan" id="pill-plan-name" style="color: rgb(90, 181, 132);">StitchDesk Free</span>
+        <span class="pill-price" id="pill-plan-price">Always free</span>
+      </div>
+
+      <div id="free-message" style="display: block; background: rgba(45, 122, 79, 0.1); border: 1px solid rgba(45, 122, 79, 0.25); border-radius: 12px; padding: 16px; margin-bottom: 20px; text-align: center; color: rgb(90, 181, 132); font-size: 15px;">
+        🎉 No payment needed for the free plan!<br><span style="font-size:13px;opacity:0.8">Just click below to activate your account</span>
+      </div>
+
+      <div id="stripe-section" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Name on Card</label>
+          <input class="form-input" id="card-name" placeholder="Full name" type="text">
+        </div>
+        <label class="form-label">Card Details</label>
+        <div id="card-element" class="StripeElement StripeElement--empty"><div class="__PrivateStripeElement" style="margin: 0px !important; padding: 0px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; display: block !important; background: transparent !important; position: relative !important; opacity: 1 !important;"><iframe name="__privateStripeFrame4623" frameborder="0" allowtransparency="true" scrolling="no" role="presentation" allow="payment *" src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/elements-inner-card-f609661855d21aa35c7999bbcb4f8808.html" title="Secure card payment input frame" style="border: 0px !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; height: 18px;"></iframe><input class="__PrivateStripeElement-input" aria-hidden="true" aria-label=" " autocomplete="false" maxlength="1" style="border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; display: block !important; position: absolute !important; height: 1px !important; top: -1px !important; left: 0px !important; padding: 0px !important; margin: 0px !important; width: 100% !important; opacity: 0 !important; background: transparent !important; pointer-events: none !important; font-size: 16px !important;"><div style="display: block !important; position: absolute !important; top: 50% !important; right: 0px !important; width: 0px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; background: none !important; opacity: 1 !important; overflow: hidden !important; pointer-events: auto !important; transition: none !important;"><iframe name="cardButton4626" frameborder="0" allowtransparency="true" scrolling="no" src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/elements-inner-link-button-for-card-b038b78331b4fe0af25e3c7211f9aba7.html" style="margin: 0px !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; display: block !important; position: absolute !important; top: 0px !important; right: 0px !important; height: 0px !important; width: var(--stripeElementWidth) !important; padding: 0px !important; border: 0px !important; overflow: hidden !important; opacity: 1 !important;"></iframe></div></div></div>
+        <div id="card-errors"></div>
+
+        <div class="trial-note">
+          🛡️ <span>Your 7-day free trial starts today. We'll only charge <strong>$29</strong> after day 7 unless you cancel.</span>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="handlePayment()">
+        <span id="btn-text">Activate Free Account →</span>
+      </button>
+
+      <div class="stripe-badge">
+        🔒 Secured by <strong>Stripe</strong> — we never store your card details
+      </div>
+      <button onclick="goStep2()" style="background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;width:100%;margin-top:12px;font-family:&#39;DM Sans&#39;,sans-serif">← Back</button>
+    </div>
+
+    <!-- Success -->
+    <div class="modal-step" id="step-success">
+      <div class="success-screen">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">You're all set!</div>
+        <div class="success-body">Your AI receptionist is being activated. You'll receive a text within 2 minutes with your setup instructions.</div>
+        <div class="success-details">
+          <div class="success-row">
+            <span class="label">Business</span>
+            <span class="val" id="s-biz">—</span>
+          </div>
+          <div class="success-row">
+            <span class="label">Plan</span>
+            <span class="val" id="s-plan">—</span>
+          </div>
+          <div class="success-row">
+            <span class="label">Phone</span>
+            <span class="val" id="s-phone">—</span>
+          </div>
+          <div class="success-row">
+            <span class="label">Status</span>
+            <span class="val" style="color:#5AB584">✅ Active</span>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="closeModal()" style="background:var(--gold)">Done</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Stripe Init ──
+const stripe = Stripe('pk_live_51THI6xRoHEmuls60BvAJhRQrW8IZLsDAePUjLrq9swX0fXWX2Yde8uRHABz5AiwJOAVqfJtyJqSOYtGQFVuoskao00THgipvMp');
+const elements = stripe.elements({
+  appearance: {
+    theme: 'night',
+    variables: {
+      colorPrimary: '#C9920A',
+      colorBackground: '#161209',
+      colorText: '#F2E8D5',
+      colorDanger: '#FF6B6B',
+      fontFamily: 'DM Sans, sans-serif',
+      borderRadius: '10px',
+    }
+  }
+});
+const cardElement = elements.create('card', {
+  style: {
+    base: {
+      color: '#F2E8D5',
+      fontFamily: '"DM Sans", sans-serif',
+      fontSize: '15px',
+      '::placeholder': { color: '#6B5A3E' }
+    }
+  }
+});
+cardElement.mount('#card-element');
+cardElement.on('change', e => {
+  document.getElementById('card-errors').textContent = e.error ? e.error.message : '';
+});
+
+// ── State ──
+let currentPlan = 'pro';
+let currentStep = 1;
+
+function openModal(plan) {
+  currentPlan = plan;
+  document.getElementById('modal-bg').classList.add('show');
+  goStep1();
+  updatePlanUI();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function updatePlanUI() {
+  if (currentPlan === 'free') {
+    document.getElementById('payment-title').textContent = 'Activate Free Plan';
+    document.getElementById('payment-sub').textContent = 'No credit card needed';
+    document.getElementById('pill-plan-name').textContent = 'StitchDesk Free';
+    document.getElementById('pill-plan-price').textContent = 'Always free';
+    document.getElementById('free-message').style.display = 'block';
+    document.getElementById('stripe-section').style.display = 'none';
+    document.getElementById('btn-text').textContent = 'Activate Free Account →';
+    document.getElementById('plan-pill').style.background = 'rgba(45,122,79,0.1)';
+    document.getElementById('plan-pill').style.borderColor = 'rgba(45,122,79,0.3)';
+    document.getElementById('pill-plan-name').style.color = '#5AB584';
+  } else {
+    document.getElementById('payment-title').textContent = 'Start your free trial';
+    document.getElementById('payment-sub').textContent = 'No charge for 7 days. Cancel anytime.';
+    document.getElementById('pill-plan-name').textContent = 'StitchDesk Pro';
+    document.getElementById('pill-plan-price').textContent = '$29/month after trial';
+    document.getElementById('free-message').style.display = 'none';
+    document.getElementById('stripe-section').style.display = 'block';
+    document.getElementById('btn-text').textContent = 'Activate Free Trial →';
+    document.getElementById('plan-pill').style.background = 'rgba(201,146,10,0.1)';
+    document.getElementById('plan-pill').style.borderColor = 'rgba(201,146,10,0.3)';
+    document.getElementById('pill-plan-name').style.color = '#F0B429';
+  }
+}
+
+function showStep(n) {
+  document.querySelectorAll('.modal-step').forEach(s => s.classList.remove('active'));
+  const steps = ['step1','step2','step3','step-success'];
+  if (n <= steps.length) document.getElementById(steps[n-1]).classList.add('active');
+  currentStep = n;
+}
+
+function goStep1() { showStep(1); }
+function goStep2() {
+  const name = document.getElementById('biz-name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!name || !phone || !email) {
+    alert('Please fill in your business name, phone and email.');
+    return;
+  }
+  showStep(2);
+}
+function goStep3() { showStep(3); updatePlanUI(); }
+
+function toggleChip(el) { el.classList.toggle('selected'); }
+
+async function handlePayment() {
+  const btn = document.getElementById('submit-btn');
+  const btnText = document.getElementById('btn-text');
+
+  if (currentPlan === 'free') {
+    // Free plan — no payment needed
+    showSuccess();
+    return;
+  }
+
+  // Pro plan — Stripe payment
+  const cardName = document.getElementById('card-name').value.trim();
+  if (!cardName) { alert('Please enter the name on your card.'); return; }
+
+  btn.disabled = true;
+  btnText.textContent = 'Processing…';
+
+  try {
+    // Create a PaymentMethod with the card
+    const { paymentMethod, error } = await stripe.createPaymentMethod({
+      type: 'card',
+      card: cardElement,
+      billing_details: {
+        name: cardName,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+      }
+    });
+
+    if (error) {
+      document.getElementById('card-errors').textContent = error.message;
+      btn.disabled = false;
+      btnText.textContent = 'Activate Free Trial →';
+      return;
+    }
+
+    // Send to backend to create Stripe subscription
+    const response = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        paymentMethodId: paymentMethod.id,
+        email: document.getElementById('email').value,
+        name: document.getElementById('biz-name').value,
+        phone: document.getElementById('phone').value,
+        plan: 'pro',
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Subscription failed. Please try again.');
+    }
+
+    showSuccess();
+
+  } catch (err) {
+    document.getElementById('card-errors').textContent = 'Something went wrong. Please try again.';
+    btn.disabled = false;
+    btnText.textContent = 'Activate Free Trial →';
+  }
+}
+
+function showSuccess() {
+  document.getElementById('s-biz').textContent = document.getElementById('biz-name').value || '—';
+  document.getElementById('s-plan').textContent = currentPlan === 'pro' ? 'Pro ($29/mo)' : 'Free';
+  document.getElementById('s-phone').textContent = document.getElementById('phone').value || '—';
+  showStep(4);
+}
+
+// Close on outside click
+document.getElementById('modal-bg').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script><iframe name="__privateStripeController4621" frameborder="0" allowtransparency="true" scrolling="no" role="presentation" allow="payment *" src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/controller-with-preconnect-c4e19897627691f0d83b4fc5b9a9f691.html" aria-hidden="true" tabindex="-1" style="border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; visibility: hidden !important; position: fixed !important; height: 1px !important; pointer-events: none !important; user-select: none !important;"></iframe>
+
+
+<div data-react-aria-top-layer="" style="display: none;"><iframe name="__privateStripeFrame4624" frameborder="0" allowtransparency="true" scrolling="no" role="presentation" allow="payment *; publickey-credentials-get *" src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/universal-link-modal-inner-1a6a494c1b704ce873147928e0a15b7c.html"></iframe></div><iframe frameborder="0" allowtransparency="true" scrolling="no" name="hcaptcha-invisible" referrerpolicy="no-referrer" aria-hidden="true" tabindex="-1" src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/hcaptcha-invisible-c4c78afa31b252c7337a31b6dbfa3216.html" style="border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; visibility: hidden !important; position: fixed !important; height: 1px !important; pointer-events: none !important; user-select: none !important;"></iframe><iframe name="__privateStripeMetricsController4620" frameborder="0" allowtransparency="true" scrolling="no" role="presentation" allow="payment *" src="./StitchDesk — AI Receptionist for Upholstery Businesses_files/m-outer-3437aaddcdf6922d623e172c2d6f9278.html" aria-hidden="true" tabindex="-1" style="border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: initial !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; visibility: hidden !important; position: fixed !important; height: 1px !important; pointer-events: none !important; user-select: none !important;"></iframe></body></html>
